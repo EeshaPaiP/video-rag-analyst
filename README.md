@@ -1,36 +1,25 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 Video Performance RAG Engine
 
-## Getting Started
+A professional-grade RAG (Retrieval-Augmented Generation) tool that analyzes and compares YouTube video content. Built for high performance and zero operating costs using open-source embeddings and LPU inference.
 
-First, run the development server:
+## 🛠️ The Tech Stack
+- Framework: Next.js 16 (App Router)
+- AI Orchestration: LangChain.js
+- LLM: Llama 3.3 70B via Groq (Sub-second inference)
+- Vector DB: Pinecone (Serverless)
+- Embeddings: `BAAI/bge-large-en-v1.5` via Hugging Face (1024-dim)
+- Transcription: `youtube-transcript`
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🏗️ Architectural Decisions (The "1% Engineer" Edge)
+- Cost Optimization: Replaced paid OpenAI embeddings with open-source Hugging Face models, reducing marginal cost per user to $0.
+- Multi-Namespace RAG: Implemented URL-encoded namespaces in Pinecone to allow isolated, side-by-side comparison of different video datasets without context contamination.
+- Defensive Programming: Integrated request-id-based logging and manual vector validation to handle 503 "cold starts" from inference providers.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🚦 Getting Started
+1. Clone the repo.
+2. Create a `.env.local` with the following:
+   - `PINECONE_API_KEY`
+   - `PINECONE_INDEX_NAME`
+   - `GROQ_API_KEY`
+   - `HUGGINGFACEHUB_API_TOKEN`
+3. Run `npm install` and `npm run dev`.
